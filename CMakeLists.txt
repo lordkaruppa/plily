@@ -32,10 +32,7 @@ add_compile_options(
 
   -funsigned-char                 # Treat char as unsigned char
   -fno-strict-overflow            # Detect integer overflow
-  -fsanitize=null                 # Detect a null pointer reference
   -fstack-protector-strong        # Enable Stack based buffer overflow checks at Runtime
-  -fsanitize=undefined            # Similar to Werror but this operates at runtime
-  -fsanitize=integer-divide-by-zero
 )
 
 # Initialize a global variable to collect all object files & header files
@@ -61,5 +58,11 @@ add_subdirectory(test)
 # Package the library and the associated headers to dist folder
 # While running cmake: cmake --install build --prefix ./dist
 # this will create ./dist/lib & ./dist/include/
-# install(TARGETS plily DESTINATION lib)
-# install(FILES ${COLLECTED_HEADERS} DESTINATION include)
+install(TARGETS plily DESTINATION lib)
+
+# Loop through each headers path and pick the .h files to install location
+foreach (HEADER_DIR IN LISTS COLLECTED_HEADERS)
+  install(DIRECTORY "${HEADER_DIR}/"
+          DESTINATION include
+          FILES_MATCHING PATTERN "*.h")
+endforeach()

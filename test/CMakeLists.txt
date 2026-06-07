@@ -12,7 +12,7 @@ foreach(test_file ${TEST_SOURCES})
   add_executable(${test_name} ${test_file})
 
   # Link the executable with our library
-  target_link_libraries(${test_name} PRIVATE plily)
+  target_link_libraries(${test_name} PRIVATE plily cunit)
 
   # Register the executable with CTest execution engine
   add_test(NAME ${test_name} COMMAND ${test_name})
